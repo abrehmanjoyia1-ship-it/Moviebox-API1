@@ -239,7 +239,7 @@ async def _play_attempt(domain: str, subject_id: str, detail_path: str, se: int,
 
     resp = await client.get(url, headers=headers)
     if resp.status_code != 200:
-        raise HTTPException(502, f"player HTTP {resp.status_code}")
+        raise HTTPException(     502,     f"player HTTP {resp.status_code}: {resp.text[:500]}" )
     _capture_rotated_token(DEFAULT_HOST, resp)
     try:
         data = resp.json().get("data", {}) or {}
